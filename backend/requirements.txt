@@ -12,8 +12,8 @@ mysql-connector-python==8.2.0  # MySQL driver
 sqlalchemy==2.0.25            # ORM & database toolkit
 
 # Authentication & Security
-passlib[bcrypt]==1.7.4        # Password hashing
-bcrypt==4.1.2                 # Bcrypt backend
+
+bcrypt>=4.1.2                 # Password hashing (used directly)
 pydantic[email]==2.5.3        # Data validation with email support
 email-validator==2.1.0        # Email validation
 

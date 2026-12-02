@@ -252,8 +252,8 @@ const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
         label: 'MySQL',
         emoji: '🐬',
         gradient: 'from-amber-500/20 via-orange-500/20 to-rose-500/20',
-        border: 'border-amber-400/30 dark:border-amber-600/20',
-        text: 'text-amber-200 dark:text-amber-300',
+        border: 'border-amber-300 dark:border-amber-600/20',
+        text: 'text-amber-700 dark:text-amber-300',
         shadow: 'shadow-[inset_0_1px_0_0_rgba(251,191,36,0.1)]'
       };
     }
@@ -263,8 +263,8 @@ const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
         label: 'PostgreSQL',
         emoji: '🐘',
         gradient: 'from-sky-500/20 via-blue-500/20 to-indigo-500/20',
-        border: 'border-sky-400/30 dark:border-sky-600/20',
-        text: 'text-sky-200 dark:text-sky-300',
+        border: 'border-sky-300 dark:border-sky-600/20',
+        text: 'text-sky-700 dark:text-sky-300',
         shadow: 'shadow-[inset_0_1px_0_0_rgba(56,189,248,0.1)]'
       };
     }
@@ -356,9 +356,9 @@ const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
           <div className="relative flex items-center gap-3.5 flex-1 min-w-0 z-10">
             {/* Active pulse indicator */}
             <div className="relative flex-shrink-0">
-              <div className="w-3 h-3 bg-cyan-400 rounded-full shadow-[0_0_20px_rgba(6,182,212,0.8)]"></div>
-              <div className="absolute inset-0 w-3 h-3 bg-cyan-400/60 rounded-full animate-ping"></div>
-              <div className="absolute inset-[-4px] w-5 h-5 bg-cyan-400/20 rounded-full animate-pulse"></div>
+              <div className="w-3 h-3 bg-green-400 rounded-full shadow-[0_0_20px_rgba(74,222,128,0.8)]"></div>
+              <div className="absolute inset-0 w-3 h-3 bg-green-400/60 rounded-full animate-ping"></div>
+              <div className="absolute inset-[-4px] w-5 h-5 bg-green-400/20 rounded-full animate-pulse"></div>
             </div>
             
             {/* Connection info */}
@@ -422,15 +422,15 @@ const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             {/* ===== PREMIUM HEADER ===== */}
-            <div className="relative bg-gradient-to-br from-slate-900 via-indigo-900 to-violet-900 dark:from-slate-950 dark:via-indigo-950 dark:to-violet-950 p-8 overflow-hidden">
+            <div className="relative bg-gradient-to-br from-violet-100 via-indigo-100 to-violet-200 dark:from-slate-950 dark:via-violet-950 dark:to-indigo-950 p-8 overflow-hidden">
               {/* Neural network pattern */}
               <div className="absolute inset-0 opacity-[0.15]">
                 <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
                   <defs>
                     <pattern id="neural-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                      <circle cx="20" cy="20" r="1.5" fill="#6366F1" opacity="0.5"/>
-                      <line x1="20" y1="20" x2="60" y2="20" stroke="#8B5CF6" strokeWidth="0.5" opacity="0.3"/>
-                      <line x1="20" y1="20" x2="20" y2="60" stroke="#8B5CF6" strokeWidth="0.5" opacity="0.3"/>
+                      <circle cx="20" cy="20" r="1.5" fill="#8B5CF6" opacity="0.5"/>
+                      <line x1="20" y1="20" x2="60" y2="20" stroke="#A78BFA" strokeWidth="0.5" opacity="0.3"/>
+                      <line x1="20" y1="20" x2="20" y2="60" stroke="#A78BFA" strokeWidth="0.5" opacity="0.3"/>
                     </pattern>
                   </defs>
                   <rect width="100%" height="100%" fill="url(#neural-grid)"/>
@@ -449,31 +449,31 @@ const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
               <div className="relative flex items-start gap-5">
                 {/* Database icon with glassmorphism */}
                 <div className="
-                  relative bg-white/10 dark:bg-white/5 p-4 rounded-2xl
-                  backdrop-blur-xl shadow-2xl
-                  border border-white/20
+                  relative bg-white/60 dark:bg-white/5 p-4 rounded-2xl
+                  backdrop-blur-xl shadow-md
+                  border border-violet-200 dark:border-white/20
                   group/icon hover:scale-110 transition-transform duration-300
                 ">
-                  <Database className="h-8 w-8 text-white" strokeWidth={2.5} />
+                  <Database className="h-8 w-8 text-violet-950 dark:text-white" strokeWidth={2.5} />
                   <div className="absolute inset-0 bg-white/10 rounded-2xl opacity-0 group-hover/icon:opacity-100 transition-opacity duration-300"></div>
                 </div>
                 
                 {/* Title and stats */}
                 <div className="flex-1 min-w-0">
-                  <h2 id="modal-title" className="text-3xl font-black text-white mb-3 tracking-tight">
+                  <h2 id="modal-title" className="text-3xl font-black text-violet-950 dark:text-white mb-3 tracking-tight">
                     {databaseName}
                   </h2>
                   
                   <div className="flex flex-wrap items-center gap-2">
                     <div className="
                       flex items-center gap-2 
-                      bg-white/10 dark:bg-white/5
+                      bg-white/60 dark:bg-white/5
                       backdrop-blur-md px-3 py-1.5 rounded-xl
-                      border border-white/20
-                      shadow-lg
+                      border border-violet-200 dark:border-white/20
+                      shadow-sm
                     ">
-                      <Activity className="h-4 w-4 text-white" strokeWidth={2.5} />
-                      <span className="text-sm font-bold text-white">Active Connection</span>
+                      <Activity className="h-4 w-4 text-violet-950 dark:text-white" strokeWidth={2.5} />
+                      <span className="text-sm font-bold text-violet-950 dark:text-white">Active Connection</span>
                     </div>
 
                     {/* Database Type Badge */}
@@ -492,24 +492,24 @@ const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
 
                     <div className="
                       flex items-center gap-2 
-                      bg-white/10 dark:bg-white/5
+                      bg-white/60 dark:bg-white/5
                       backdrop-blur-md px-3 py-1.5 rounded-xl
-                      border border-white/20
-                      shadow-lg
+                      border border-violet-200 dark:border-white/20
+                      shadow-sm
                     ">
-                      <Table className="h-4 w-4 text-white" strokeWidth={2.5} />
-                      <span className="text-sm font-bold text-white">{tableCount} Tables</span>
+                      <Table className="h-4 w-4 text-violet-950 dark:text-white" strokeWidth={2.5} />
+                      <span className="text-sm font-bold text-violet-950 dark:text-white">{tableCount} Tables</span>
                     </div>
 
                     <div className="
                       flex items-center gap-2 
-                      bg-white/10 dark:bg-white/5
+                      bg-white/60 dark:bg-white/5
                       backdrop-blur-md px-3 py-1.5 rounded-xl
-                      border border-white/20
-                      shadow-lg
+                      border border-violet-200 dark:border-white/20
+                      shadow-sm
                     ">
-                      <Clock className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
-                      <span className="text-sm font-bold text-white">{getTimeAgo(connectionTime)}</span>
+                      <Clock className="w-3.5 h-3.5 text-violet-950 dark:text-white" strokeWidth={2.5} />
+                      <span className="text-sm font-bold text-violet-950 dark:text-white">{getTimeAgo(connectionTime)}</span>
                     </div>
                   </div>
                 </div>
@@ -518,17 +518,17 @@ const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
                 <button
                   onClick={handleCloseModal}
                   className="
-                    relative bg-white/10 hover:bg-white/20 backdrop-blur-md
+                    relative bg-white/60 hover:bg-white/90 dark:bg-white/10 dark:hover:bg-white/20 backdrop-blur-md
                     p-3 rounded-xl transition-all duration-300
                     hover:rotate-90 hover:scale-110
-                    border border-white/20
-                    shadow-lg
+                    border border-violet-200 dark:border-white/20
+                    shadow-sm
                     group/close
-                    focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-400/40
+                    focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-violet-400/40
                   "
                   aria-label="Close modal"
                 >
-                  <X className="h-5 w-5 text-white" strokeWidth={3} />
+                  <X className="h-5 w-5 text-violet-950 dark:text-white" strokeWidth={3} />
                   <div className="absolute inset-0 bg-white/10 rounded-xl opacity-0 group-hover/close:opacity-100 transition-opacity duration-300"></div>
                 </button>
               </div>
@@ -540,7 +540,7 @@ const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
               <div className="mb-6">
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h3 className="text-2xl font-bold bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900 dark:from-slate-50 dark:via-indigo-100 dark:to-slate-50 bg-clip-text text-transparent mb-1 tracking-tight">
+                    <h3 className="text-2xl font-bold bg-gradient-to-br from-slate-900 via-violet-900 to-slate-900 dark:from-slate-50 dark:via-violet-100 dark:to-slate-50 bg-clip-text text-transparent mb-1 tracking-tight">
                       Database Schema
                     </h3>
                     <p className="text-sm text-slate-600 dark:text-slate-400 font-medium">
@@ -554,8 +554,8 @@ const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
               {isLoadingTables ? (
                 <div className="flex flex-col items-center justify-center py-20">
                   <div className="relative w-16 h-16 mb-4">
-                    <div className="absolute inset-0 border-4 border-indigo-200/20 rounded-full"></div>
-                    <div className="absolute inset-0 border-4 border-transparent border-t-indigo-500 border-r-violet-500 rounded-full animate-spin"></div>
+                    <div className="absolute inset-0 border-4 border-violet-200/20 rounded-full"></div>
+                    <div className="absolute inset-0 border-4 border-transparent border-t-violet-500 border-r-indigo-500 rounded-full animate-spin"></div>
                   </div>
                   <p className="text-sm font-semibold text-slate-600 dark:text-slate-400">Loading tables...</p>
                   <p className="text-xs text-slate-500 dark:text-slate-500 mt-1">Please wait</p>
@@ -597,8 +597,8 @@ const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
                           rounded-2xl 
                           border-2 border-slate-200/60 dark:border-slate-700/50
                           overflow-hidden 
-                          hover:border-indigo-300/50 dark:hover:border-indigo-700/40
-                          hover:shadow-[0_8px_32px_rgba(79,70,229,0.15)]
+                          hover:border-violet-300/50 dark:hover:border-violet-700/40
+                          hover:shadow-[0_8px_32px_rgba(139,92,246,0.15)]
                           transition-all duration-500
                           animate-slideInStagger
                         "
@@ -610,23 +610,23 @@ const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
                           className="
                             w-full flex items-center gap-4 px-6 py-4
                             hover:bg-gradient-to-r 
-                            hover:from-indigo-500/[0.03] hover:via-violet-500/[0.05] hover:to-indigo-500/[0.03]
-                            dark:hover:from-indigo-400/[0.02] dark:hover:via-violet-400/[0.04] dark:hover:to-indigo-400/[0.02]
+                            hover:from-violet-500/[0.03] hover:via-indigo-500/[0.05] hover:to-violet-500/[0.03]
+                            dark:hover:from-violet-400/[0.02] dark:hover:via-indigo-400/[0.04] dark:hover:to-violet-400/[0.02]
                             transition-all duration-500
-                            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-inset
+                            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-inset
                             relative overflow-hidden
                           "
                           aria-expanded={isExpanded}
                         >
                           {/* Sweep animation */}
-                          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-indigo-400/5 to-transparent translate-x-[-100%] group-hover/table:translate-x-[100%] transition-transform duration-700 ease-out pointer-events-none"></div>
+                          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-violet-400/5 to-transparent translate-x-[-100%] group-hover/table:translate-x-[100%] transition-transform duration-700 ease-out pointer-events-none"></div>
 
                           {/* Icon */}
                           <div className="
                             relative w-12 h-12 
-                            bg-gradient-to-br from-indigo-500 to-violet-500 
+                            bg-gradient-to-br from-violet-300 to-indigo-400 
                             rounded-xl flex items-center justify-center flex-shrink-0
-                            shadow-lg shadow-indigo-500/30
+                            shadow-lg shadow-violet-400/30
                             group-hover/table:scale-110 group-hover/table:rotate-3
                             transition-all duration-300
                           ">
@@ -636,7 +636,7 @@ const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
                           
                           {/* Table Info */}
                           <div className="flex-1 min-w-0 text-left">
-                            <h4 className="font-mono text-base font-bold text-indigo-700 dark:text-indigo-300 truncate mb-0.5 tracking-tight">
+                            <h4 className="font-mono text-base font-bold text-violet-600 dark:text-violet-300 truncate mb-0.5 tracking-tight">
                               {table}
                             </h4>
                             {schema && (
@@ -648,13 +648,13 @@ const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
                           
                           {/* Status Indicator */}
                           {isLoading ? (
-                            <div className="w-6 h-6 border-3 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+                            <div className="w-6 h-6 border-3 border-violet-500 border-t-transparent rounded-full animate-spin"></div>
                           ) : (
                             <ChevronDown 
                               className={`
                                 h-6 w-6 text-slate-400 dark:text-slate-500
                                 transition-all duration-500
-                                ${isExpanded ? 'rotate-180 text-indigo-500 scale-110' : 'group-hover/table:translate-y-1'}
+                                ${isExpanded ? 'rotate-180 text-violet-500 scale-110' : 'group-hover/table:translate-y-1'}
                               `}
                               strokeWidth={2.5}
                             />
@@ -704,8 +704,8 @@ const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
                                       px-4 py-3 rounded-xl
                                       bg-white dark:bg-slate-800/50
                                       border-2 border-slate-200/60 dark:border-slate-700/50
-                                      hover:border-indigo-300/50 dark:hover:border-indigo-700/40
-                                      hover:shadow-lg hover:shadow-indigo-500/10
+                                      hover:border-violet-300/50 dark:hover:border-violet-700/40
+                                      hover:shadow-lg hover:shadow-violet-500/10
                                       transition-all duration-300
                                       animate-slideInStagger
                                     "
@@ -748,27 +748,23 @@ const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
                                         <span className="
                                           relative overflow-hidden
                                           px-3 py-1.5 text-[10px] font-black uppercase tracking-wider rounded-lg
-                                          bg-gradient-to-br from-pink-500/20 via-rose-500/20 to-pink-600/20
-                                          text-pink-100 dark:text-pink-200
-                                          border-2 border-pink-400/40 dark:border-pink-500/30
-                                          shadow-[0_0_24px_rgba(236,72,153,0.25)]
-                                          backdrop-blur-sm
+                                          bg-pink-100 dark:bg-pink-500/20
+                                          text-pink-700 dark:text-pink-200
+                                          border-2 border-pink-300 dark:border-pink-500/40
+                                          shadow-sm
                                           flex items-center gap-1.5
                                         ">
                                           <Key className="w-3 h-3" strokeWidth={3} />
                                           PK
-                                          {/* Shimmer effect */}
-                                          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full animate-shimmer"></div>
                                         </span>
                                       )}
                                       {column.key === 'MUL' && (
                                         <span className="
                                           px-3 py-1.5 text-[10px] font-black uppercase tracking-wider rounded-lg
-                                          bg-gradient-to-br from-blue-500/20 via-indigo-500/20 to-blue-600/20
-                                          text-blue-100 dark:text-blue-200
-                                          border-2 border-blue-400/40 dark:border-blue-500/30
-                                          shadow-[0_0_16px_rgba(59,130,246,0.2)]
-                                          backdrop-blur-sm
+                                          bg-blue-100 dark:bg-blue-500/20
+                                          text-blue-700 dark:text-blue-200
+                                          border-2 border-blue-300 dark:border-blue-500/40
+                                          shadow-sm
                                         ">
                                           FK
                                         </span>
@@ -776,11 +772,10 @@ const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
                                       {column.key === 'UNI' && (
                                         <span className="
                                           px-3 py-1.5 text-[10px] font-black uppercase tracking-wider rounded-lg
-                                          bg-gradient-to-br from-violet-500/20 via-purple-500/20 to-violet-600/20
-                                          text-violet-100 dark:text-violet-200
-                                          border-2 border-violet-400/40 dark:border-violet-500/30
-                                          shadow-[0_0_16px_rgba(139,92,246,0.2)]
-                                          backdrop-blur-sm
+                                          bg-amber-100 dark:bg-amber-500/20
+                                          text-amber-700 dark:text-amber-200
+                                          border-2 border-amber-300 dark:border-amber-500/40
+                                          shadow-sm
                                         ">
                                           UNQ
                                         </span>
@@ -821,11 +816,11 @@ const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
                       flex items-center justify-center gap-3
                       px-6 py-4 rounded-xl
                       text-sm font-bold
-                      bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-700
-                      hover:from-indigo-500 hover:via-violet-500 hover:to-indigo-600
+                      bg-gradient-to-r from-violet-500 via-indigo-400 to-violet-500
+                      hover:from-violet-400 hover:via-indigo-300 hover:to-violet-400
                       text-white
-                      shadow-[0_8px_32px_rgba(79,70,229,0.35)]
-                      hover:shadow-[0_12px_48px_rgba(79,70,229,0.45)]
+                      shadow-[0_8px_32px_rgba(139,92,246,0.35)]
+                      hover:shadow-[0_12px_48px_rgba(139,92,246,0.45)]
                       hover:scale-105
                       active:scale-[0.97]
                       transition-all duration-300
@@ -950,7 +945,7 @@ const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
         }
 
         /* ============================================
-           PREMIUM INDIGO SCROLLBAR
+           PREMIUM LAVENDER SCROLLBAR
            ============================================ */
         .custom-scrollbar::-webkit-scrollbar {
           width: 10px;
@@ -963,26 +958,26 @@ const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
         }
         
         .custom-scrollbar::-webkit-scrollbar-thumb {
-          background: linear-gradient(to bottom, rgb(79 70 229), rgb(139 92 246));
+          background: linear-gradient(to bottom, rgb(196 181 253), rgb(167 139 250));
           border-radius: 100px;
           border: 2px solid transparent;
           background-clip: padding-box;
-          box-shadow: 0 0 8px rgba(79, 70, 229, 0.5);
+          box-shadow: 0 0 8px rgba(139, 92, 246, 0.5);
         }
         
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: linear-gradient(to bottom, rgb(99 102 241), rgb(167 139 250));
+          background: linear-gradient(to bottom, rgb(167 139 250), rgb(139 92 246));
           background-clip: padding-box;
-          box-shadow: 0 0 12px rgba(79, 70, 229, 0.7);
+          box-shadow: 0 0 12px rgba(139, 92, 246, 0.7);
         }
 
         /* Dark mode scrollbar */
         .dark .custom-scrollbar::-webkit-scrollbar-thumb {
-          box-shadow: 0 0 8px rgba(79, 70, 229, 0.3);
+          box-shadow: 0 0 8px rgba(139, 92, 246, 0.3);
         }
 
         .dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          box-shadow: 0 0 12px rgba(79, 70, 229, 0.5);
+          box-shadow: 0 0 12px rgba(139, 92, 246, 0.5);
         }
 
         /* ============================================
@@ -1008,8 +1003,8 @@ const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
 
         /* High contrast mode support */
         @media (prefers-contrast: high) {
-          .border-indigo-200 {
-            border-color: rgb(79 70 229);
+          .border-violet-200 {
+            border-color: rgb(139 92 246);
             border-width: 3px;
           }
           

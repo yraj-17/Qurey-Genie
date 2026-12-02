@@ -6,7 +6,7 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from typing import Optional
 
-from passlib.context import CryptContext
+import bcrypt
 from config import EMAIL_HOST_USER, EMAIL_HOST_PASSWORD
 
 logger = logging.getLogger(__name__)
@@ -14,15 +14,30 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 # Password Hashing
 # ---------------------------------------------------------------------------
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+# bcrypt is used directly (passlib 1.7.4 is unmaintained and breaks with
+# bcrypt>=4.1). bcrypt only uses the first 72 bytes of a password; newer
+# bcrypt versions raise instead of truncating, so truncate explicitly to keep
+# behaviour identical to the hashes created under passlib.
+_BCRYPT_MAX_BYTES = 72
+
+
+def _to_bcrypt_bytes(password: str) -> bytes:
+    return password.encode("utf-8")[:_BCRYPT_MAX_BYTES]
 
 
 def verify_password(plain: str, hashed: str) -> bool:
-    return pwd_context.verify(plain, hashed)
+    if not plain or not hashed:
+        return False
+    try:
+        return bcrypt.checkpw(_to_bcrypt_bytes(plain), hashed.encode("utf-8"))
+    except ValueError:
+        # Malformed / non-bcrypt hash stored for this user
+        logger.warning("verify_password: invalid hash format")
+        return False
 
 
 def get_password_hash(password: str) -> str:
-    return pwd_context.hash(password)
+    return bcrypt.hashpw(_to_bcrypt_bytes(password), bcrypt.gensalt()).decode("utf-8")
 
 
 # ---------------------------------------------------------------------------

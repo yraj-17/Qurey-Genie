@@ -11,7 +11,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
 from langchain_groq import ChatGroq
 
-from config import GROQ_API_KEY
+from config import GROQ_API_KEY, GROQ_MODEL
 from database import query_cache
 from sql_utils import (
     DatabaseType,
@@ -55,7 +55,7 @@ Question: {question}
 SQL:"""
 
     prompt = ChatPromptTemplate.from_template(template)
-    llm = ChatGroq(api_key=GROQ_API_KEY, model="llama-3.1-8b-instant", temperature=0)
+    llm = ChatGroq(api_key=GROQ_API_KEY, model=GROQ_MODEL, temperature=0)
 
     return (
         RunnablePassthrough.assign(schema=lambda _: schema)

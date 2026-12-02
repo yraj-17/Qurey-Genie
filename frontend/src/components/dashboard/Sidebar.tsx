@@ -356,10 +356,10 @@ const Sidebar = ({
             : 'hover:bg-slate-50/60 dark:hover:bg-slate-800/20 border border-transparent'
         } ${deletingChatId === chat.id ? 'opacity-40 pointer-events-none' : ''}`}
       >
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between min-w-0">
           <div
             onClick={() => !isEditing && onChatSelect(chat.id)}
-            className="flex-1 cursor-pointer p-3"
+            className="flex-1 min-w-0 cursor-pointer p-3"
           >
             <div className="flex items-start gap-3">
               <div className={`mt-0.5 transition-all duration-300 ${
@@ -459,7 +459,9 @@ const Sidebar = ({
           
           {/* Three-dot menu */}
           {!isEditing && (
-            <div className="flex-shrink-0 pr-2 opacity-0 group-hover:opacity-100 transition-all duration-300 ease-out">
+            <div className={`flex-shrink-0 pr-2 group-hover:opacity-100 focus-within:opacity-100 transition-all duration-300 ease-out ${
+              currentChatId === chat.id ? 'opacity-100' : 'opacity-0'
+            }`}>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <div
@@ -554,14 +556,33 @@ const Sidebar = ({
       `}
     >
       <div className="flex flex-col h-full">
-        {/* Header with menu toggle */}
-        <div className="flex items-center justify-end p-4 border-b-2 border-slate-200/60 dark:border-white/10">
+        {/* Header: connection status + menu toggle */}
+        <div className={`flex items-center gap-2 px-4 py-3 border-b-2 border-slate-200/60 dark:border-white/10 ${isCollapsed ? 'justify-center' : 'justify-between'}`}>
+          {!isCollapsed && (
+            <div className="flex items-center gap-2.5 text-sm min-w-0">
+              <div className={`relative w-2.5 h-2.5 shrink-0 rounded-full transition-all duration-300 ${
+                isConnected
+                  ? 'bg-green-400 shadow-[0_0_12px_rgba(74,222,128,0.6)]'
+                  : 'bg-red-500 shadow-[0_0_12px_rgba(239,68,68,0.6)]'
+              }`}>
+                {isConnected && (
+                  <>
+                    <div className="absolute inset-0 w-2.5 h-2.5 bg-green-400/60 rounded-full animate-ping"></div>
+                    <div className="absolute inset-[-4px] w-4.5 h-4.5 bg-green-400/20 rounded-full animate-pulse"></div>
+                  </>
+                )}
+              </div>
+              <span className="truncate text-slate-600 dark:text-slate-400 font-semibold tracking-tight">
+                {isConnected ? 'Database Connected' : 'No Connection'}
+              </span>
+            </div>
+          )}
           <Button
             variant="ghost"
             size="sm"
             onClick={onToggleCollapse}
             className="
-              p-2 hover:bg-indigo-50 dark:hover:bg-white/10
+              shrink-0 p-2 hover:bg-indigo-50 dark:hover:bg-white/10
               rounded-xl transition-all duration-300 
               active:scale-90
               focus-visible:ring-4 focus-visible:ring-cyan-400/40
@@ -574,27 +595,6 @@ const Sidebar = ({
         <div className="flex-1 flex flex-col overflow-hidden">
           {!isCollapsed && (
             <>
-              {/* Connection status */}
-              <div className="p-4 border-b-2 border-slate-200/60 dark:border-white/10">
-                <div className="flex items-center gap-2.5 text-sm">
-                  <div className={`relative w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-                    isConnected 
-                      ? 'bg-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.6)]' 
-                      : 'bg-red-500 shadow-[0_0_12px_rgba(239,68,68,0.6)]'
-                  }`}>
-                    {isConnected && (
-                      <>
-                        <div className="absolute inset-0 w-2.5 h-2.5 bg-cyan-400/60 rounded-full animate-ping"></div>
-                        <div className="absolute inset-[-4px] w-4.5 h-4.5 bg-cyan-400/20 rounded-full animate-pulse"></div>
-                      </>
-                    )}
-                  </div>
-                  <span className="text-slate-600 dark:text-slate-400 font-semibold tracking-tight">
-                    {isConnected ? 'Database Connected' : 'No Connection'}
-                  </span>
-                </div>
-              </div>
-
               {/* Database connection buttons */}
               {!isConnected ? (
               <div className="p-4 border-b-2 border-slate-200/60 dark:border-white/10">

@@ -7,6 +7,7 @@ logger = logging.getLogger(__name__)
 load_dotenv()
 
 GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "")
+GROQ_MODEL: str = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 EMAIL_HOST_USER: str = os.getenv("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD: str = os.getenv("EMAIL_HOST_PASSWORD", "")
 

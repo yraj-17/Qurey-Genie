@@ -650,17 +650,26 @@ export const DatabaseConnectionModal = ({ isOpen, onClose, onConnect }: Database
                     <SelectTrigger id="database" className="w-full font-mono">
                       <SelectValue placeholder={availableDatabases.length === 0 ? "No databases — create one below" : "Choose a database..."} />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent
+                      side="bottom"
+                      align="start"
+                      sideOffset={6}
+                      className="max-h-[min(16rem,var(--radix-select-content-available-height))] rounded-lg border-border/60 shadow-lg"
+                    >
                       {availableDatabases.length === 0 ? (
                         <div className="px-3 py-4 text-sm text-muted-foreground text-center">
                           No databases found. Create one below.
                         </div>
                       ) : (
                         availableDatabases.map((db) => (
-                          <SelectItem key={db} value={db} className="font-mono">
-                            <div className="flex items-center gap-2">
-                              <Database className="h-4 w-4 text-muted-foreground" />
-                              {db}
+                          <SelectItem
+                            key={db}
+                            value={db}
+                            className="cursor-pointer rounded-md py-2 pl-8 pr-3 text-sm font-mono text-foreground/90 transition-colors focus:bg-primary/10 focus:text-primary data-[state=checked]:font-semibold data-[state=checked]:text-primary"
+                          >
+                            <div className="flex items-center gap-2.5">
+                              <Database className="h-4 w-4 shrink-0 text-muted-foreground" />
+                              <span className="truncate">{db}</span>
                             </div>
                           </SelectItem>
                         ))
